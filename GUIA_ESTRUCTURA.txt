@@ -1,0 +1,55 @@
+GUÍA DE ESTRUCTURA - AVÍCOLA LA DOMINGA (LARAVEL)
+======================================================
+
+Este archivo te servirá como mapa para saber exactamente dónde editar cada parte de tu sitio web ahora que está en Laravel.
+
+1. CONTENIDO HTML (Vistas Blade)
+---------------------------------
+En Laravel, el HTML se encuentra en archivos .blade.php dentro de:
+Ruta: resources/views/
+
+- resources/views/home.blade.php             -> Página de inicio (Huevos, Productos, Nutrición, Contacto).
+- resources/views/germinga.blade.php         -> Página específica de Germinga Compost.
+- resources/views/pqrs.blade.php             -> Formulario de Quejas y Reclamos.
+- resources/views/policy.blade.php           -> Política de Privacidad (Habeas Data).
+
+* Partes compartidas (Estructura base):
+- resources/views/layouts/app.blade.php      -> El "esqueleto" (Header, Footer, WhatsApp, Google Fonts).
+- resources/views/components/navbar.blade.php -> Barra de navegación principal.
+- resources/views/components/navbar-germinga.blade.php -> Barra de navegación de Germinga.
+
+
+2. ESTILOS (CSS)
+-----------------
+Los estilos están en la carpeta pública para que el navegador los lea directamente.
+Ruta: public/css/
+
+- public/css/styles.css           -> Estilos generales de todo el sitio y página de inicio.
+- public/css/germinga-styles.css  -> Estilos exclusivos de la página de Germinga (Bento grid, etc).
+
+
+3. LÓGICA (JavaScript)
+-----------------------
+Aquí se encuentra la magia de los sliders, galerías y envío de formularios.
+Ruta: public/js/
+
+- public/js/script.js           -> Lógica general, slider de granja y formulario de huevos.
+- public/js/germinga-script.js  -> Lógica de la galería bento de Germinga y su formulario.
+
+
+4. RECURSOS (Imágenes, Videos, Docs)
+-------------------------------------
+Ruta: public/
+
+- public/Imagenes/ -> Todas las fotos e iconos del sitio.
+- public/Videos/   -> Archivos de video.
+- public/docs/     -> PDFs de fichas técnicas y hojas de seguridad.
+
+
+5. RUTAS Y NAVEGACIÓN
+----------------------
+Si quieres cambiar cómo se llama un enlace (ej: cambiar /privacidad por /datos):
+Ruta: routes/web.php
+
+======================================================
+¡RECUERDA!: Siempre que edites los archivos en estas rutas, los cambios se verán reflejados al refrescar el navegador.
