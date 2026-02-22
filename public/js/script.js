@@ -1,4 +1,4 @@
-﻿// ===========================
+// ===========================
 // Farm Gallery Images
 // ===========================
 const farmImages = [
@@ -59,25 +59,59 @@ const compostImages = [
 ];
 
 // ===========================
-// Navigation Menu Toggle
+// Navigation Menu Toggle (soporta navbar principal y Germinga)
 // ===========================
-const hamburger = document.getElementById('hamburger');
-const navMenu = document.getElementById('navMenu');
-
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
+function closeAllMobileMenus() {
+    document.querySelectorAll('.nav-toggle').forEach(btn => {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Abrir menú');
     });
+    document.querySelectorAll('.nav-list.is-open').forEach(list => list.classList.remove('is-open'));
 }
 
-// Close menu when clicking on a link
-const navLinks = document.querySelectorAll('.nav-link');
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        if (hamburger) hamburger.classList.remove('active');
-        if (navMenu) navMenu.classList.remove('active');
+document.querySelectorAll('.nav-container').forEach(container => {
+    const toggle = container.querySelector('.nav-toggle');
+    const list = container.querySelector('.nav-list');
+    if (!toggle || !list) return;
+    toggle.addEventListener('click', () => {
+        const isOpen = list.classList.contains('is-open');
+        if (isOpen) {
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Abrir menú');
+            list.classList.remove('is-open');
+        } else {
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-label', 'Cerrar menú');
+            list.classList.add('is-open');
+        }
     });
+});
+
+// Cerrar menú al hacer clic en un enlace
+document.querySelectorAll('.nav-list a:not(.nav-cta), .nav-dropdown-menu a, .nav-dropdown-menu .nav-logout-btn').forEach(el => {
+    el.addEventListener('click', () => closeAllMobileMenus());
+});
+
+// Dropdowns: click en el trigger
+document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+    const trigger = dropdown.querySelector('.nav-item--trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const isOpen = dropdown.classList.contains('is-open');
+        document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('is-open'));
+        if (!isOpen) dropdown.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', !isOpen);
+    });
+});
+
+// Cerrar dropdowns al hacer clic fuera
+document.addEventListener('click', () => {
+    document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('is-open'));
+});
+document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
+    dropdown.addEventListener('click', e => e.stopPropagation());
 });
 
 // ===========================
@@ -110,7 +144,7 @@ function initGallery() {
         const item = document.createElement('div');
         item.className = 'gallery-item';
         item.innerHTML = `
-            <img src="${image.src}" alt="${image.caption}" class="gallery-image">
+            <img src="${image.src}" alt="${image.caption}" class="gallery-image" loading="lazy">
             <div class="gallery-caption">${image.caption}</div>
         `;
         galleryContainer.appendChild(item);
@@ -198,6 +232,7 @@ function initCompostGallery() {
         img.src = imageSrc;
         img.alt = `Germinga Compost ${index + 1}`;
         img.className = 'compost-img';
+        img.loading = 'lazy';
         img.style.animation = `zoomIn 1.5s ease-out ${index * 0.2}s backwards`;
         compostGrid.appendChild(img);
     });
@@ -440,13 +475,7 @@ window.addEventListener("load", revelarElementos);
 // ===========================
 // Image Preloading
 // ===========================
-function preloadImages() {
-    const allImages = [...farmImages.map(img => img.src), ...compostImages];
-    allImages.forEach(src => {
-        const img = new Image();
-        img.src = src;
-    });
-}
+// Image Preloading removed to optimize bandwidth on slow connections (ngrok)
 
 // ===========================
 // Lightbox Functionality
@@ -603,9 +632,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Preload images after page load
-window.addEventListener('load', () => {
-    setTimeout(preloadImages, 1000);
-});
+// Preloading disabled pre-optimization
+// window.addEventListener('load', () => {
+//     setTimeout(preloadImages, 1000);
+// });
 // ===========================
 // Privacy Banner (Habeas Data) Logic
 // ===========================

@@ -28,50 +28,62 @@
                         formulario.</p>
                 </div>
 
-                <form class="pqrs-form" id="pqrsForm">
+                @if(session('success'))
+                    <div class="fade-in-element" style="padding:1rem;background:#d4edda;border:1px solid #c3e6cb;border-radius:8px;margin-bottom:1.5rem;">
+                        {{ session('success') }}
+                    </div>
+                @endif
+                @if($errors->any())
+                    <div class="fade-in-element" style="padding:1rem;background:#f8d7da;border:1px solid #f5c6cb;border-radius:8px;margin-bottom:1.5rem;">
+                        <ul style="margin:0;padding-left:1.2rem;">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+                    </div>
+                @endif
+
+                <form class="pqrs-form" id="pqrsForm" action="{{ route('inquiry.store.pqrs') }}" method="POST">
+                    @csrf
                     <div class="form-grid">
                         <div class="form-group">
                             <label for="tipo_solicitud">Tipo de Solicitud *</label>
                             <select name="tipo_solicitud" id="tipo_solicitud" required>
                                 <option value="">Selecciona una opción</option>
-                                <option value="peticion">Petición</option>
-                                <option value="queja">Queja</option>
-                                <option value="reclamo">Reclamo</option>
-                                <option value="sugerencia">Sugerencia</option>
-                                <option value="denuncia">Denuncia</option>
+                                <option value="peticion" {{ old('tipo_solicitud') === 'peticion' ? 'selected' : '' }}>Petición</option>
+                                <option value="queja" {{ old('tipo_solicitud') === 'queja' ? 'selected' : '' }}>Queja</option>
+                                <option value="reclamo" {{ old('tipo_solicitud') === 'reclamo' ? 'selected' : '' }}>Reclamo</option>
+                                <option value="sugerencia" {{ old('tipo_solicitud') === 'sugerencia' ? 'selected' : '' }}>Sugerencia</option>
+                                <option value="denuncia" {{ old('tipo_solicitud') === 'denuncia' ? 'selected' : '' }}>Denuncia</option>
                             </select>
                         </div>
 
                         <div class="form-group">
                             <label for="nombre">Nombre Completo *</label>
-                            <input type="text" name="nombre" id="nombre" placeholder="Ingresa tu nombre" required>
+                            <input type="text" name="nombre" id="nombre" placeholder="Ingresa tu nombre" value="{{ old('nombre') }}" required>
                         </div>
 
                         <div class="form-group">
                             <label for="identificacion">Número de Identificación</label>
-                            <input type="text" name="identificacion" id="identificacion" placeholder="C.C / NIT">
+                            <input type="text" name="identificacion" id="identificacion" placeholder="C.C / NIT" value="{{ old('identificacion') }}">
                         </div>
 
                         <div class="form-group">
                             <label for="email">Correo Electrónico *</label>
-                            <input type="email" name="email" id="email" placeholder="correo@ejemplo.com" required>
+                            <input type="email" name="email" id="email" placeholder="correo@ejemplo.com" value="{{ old('email') }}" required>
                         </div>
 
                         <div class="form-group">
                             <label for="telefono">Teléfono de Contacto *</label>
-                            <input type="tel" name="telefono" id="telefono" placeholder="Número de celular" required>
+                            <input type="tel" name="telefono" id="telefono" placeholder="Número de celular" value="{{ old('telefono') }}" required>
                         </div>
 
                         <div class="form-group">
                             <label for="ciudad">Ciudad / Municipio</label>
-                            <input type="text" name="ciudad" id="ciudad" placeholder="Ej: Neiva">
+                            <input type="text" name="ciudad" id="ciudad" placeholder="Ej: Neiva" value="{{ old('ciudad') }}">
                         </div>
                     </div>
 
                     <div class="form-group full-width">
                         <label for="mensaje">Descripción de la Petición, Reclamo o Queja *</label>
                         <textarea name="mensaje" id="mensaje" rows="8"
-                            placeholder="Escribe aquí de manera detallada tu solicitud..." required></textarea>
+                            placeholder="Escribe aquí de manera detallada tu solicitud..." required>{{ old('mensaje') }}</textarea>
                     </div>
 
                     <div class="form-group checkbox-group">

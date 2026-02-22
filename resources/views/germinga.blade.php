@@ -27,9 +27,6 @@
                 </div>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <div class="mouse"></div>
-        </div>
     </section>
 
     <!-- About Germinga -->
@@ -61,8 +58,8 @@
                 </div>
                 <div class="germinga-about-image fade-in-element">
                     <div class="image-stack">
-                        <img src="{{ asset('Imagenes/Compost-germinga(1).jpg') }}" alt="Germinga Compost 1" class="stack-img img-1">
-                        <img src="{{ asset('Imagenes/Compost-germinga(2).jpg') }}" alt="Germinga Compost 2" class="stack-img img-2">
+                        <img src="{{ asset('Imagenes/Compost-germinga(1).jpg') }}" alt="Germinga Compost 1" class="stack-img img-1" loading="lazy">
+                        <img src="{{ asset('Imagenes/Compost-germinga(2).jpg') }}" alt="Germinga Compost 2" class="stack-img img-2" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -251,13 +248,13 @@
             <div class="team-grid">
                 <div class="team-card fade-in-element">
                     <div class="team-image-container">
-                        <img src="{{ asset('Imagenes/Equipo de trabajo de germinga (1).jpeg') }}" alt="Equipo Germinga 1" class="team-img">
+                        <img src="{{ asset('Imagenes/Equipo de trabajo de germinga (1).jpeg') }}" alt="Equipo Germinga 1" class="team-img" loading="lazy">
                     </div>
                 </div>
 
                 <div class="team-card fade-in-element">
                     <div class="team-image-container">
-                        <img src="{{ asset('Imagenes/Equipo de trabajo de germinga (2).jpeg') }}" alt="Equipo Germinga 2" class="team-img">
+                        <img src="{{ asset('Imagenes/Equipo de trabajo de germinga (2).jpeg') }}" alt="Equipo Germinga 2" class="team-img" loading="lazy">
                     </div>
                 </div>
             </div>

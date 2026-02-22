@@ -21,9 +21,6 @@
                 <a href="#contacto" class="btn btn-secondary">Contactar</a>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <div class="mouse"></div>
-        </div>
     </section>
 
     <!-- About Section -->
@@ -158,14 +155,39 @@
         <div class="container">
             <h2 class="section-title animar fade">Nuestros Productos</h2>
             <p class="section-subtitle animar fade">Calidad superior en cada presentación</p>
-
+            @if(isset($products) && $products->isNotEmpty())
+            <div class="products-grid">
+                @foreach($products->take(6) as $product)
+                <div class="product-row animar izquierda">
+                    <div class="product-visual">
+                        <span class="product-bg-text">{{ strtoupper(Str::limit($product->category->name ?? 'PRO', 4)) }}</span>
+                        @if($product->image_url_display)
+                            <img src="{{ $product->image_url_display }}" alt="{{ $product->name }}" class="product-main-img" loading="lazy">
+                        @else
+                            <div class="product-main-img" style="background:#f0f0f0;min-height:200px;"></div>
+                        @endif
+                    </div>
+                    <div class="product-content">
+                        <div class="product-tagline">{{ $product->category->name ?? 'Producto' }}</div>
+                        <h3>{{ $product->name }}</h3>
+                        <p>{{ Str::limit($product->description, 100) }}</p>
+                        <a href="{{ route('catalog.show', $product) }}" class="btn-modern">Ver detalle</a>
+                        <a href="{{ route('quote.form') }}?product={{ $product->id }}" class="btn-modern" style="margin-left:0.5rem;">Cotizar</a>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            <p class="animar fade" style="text-align:center;margin-top:1.5rem;">
+                <a href="{{ route('catalog.index') }}" class="btn btn-primary">Ver catálogo completo</a>
+            </p>
+            @else
             <div class="products-grid">
                 <!-- Producto 1: Bandeja x30 -->
                 <div class="product-row animar izquierda">
                     <div class="product-visual">
                         <span class="product-bg-text">BIG</span>
                         <img src="{{ asset('Imagenes/Fotos Editadas/AAx30 EST/2789.jpg') }}" alt="Huevos La Dominga x30"
-                            class="product-main-img">
+                            class="product-main-img" loading="lazy">
                     </div>
                     <div class="product-content">
                         <div class="product-tagline">El más vendido</div>
@@ -181,7 +203,7 @@
                     <div class="product-visual">
                         <span class="product-bg-text">FRESCO</span>
                         <img src="{{ asset('Imagenes/Fotos Editadas/Ax15 AMR/2840.jpg') }}" alt="Huevos La Dominga x15"
-                            class="product-main-img">
+                            class="product-main-img" loading="lazy">
                     </div>
                     <div class="product-content">
                         <div class="product-tagline">Ideal Familia</div>
@@ -196,7 +218,7 @@
                 <div class="product-row compost-row animar izquierda">
                     <div class="product-visual">
                         <span class="product-bg-text">ECO</span>
-                        <img src="{{ asset('Imagenes/logo-germinga.png') }}" alt="Germinga Compost" class="product-main-img">
+                        <img src="{{ asset('Imagenes/logo-germinga.png') }}" alt="Germinga Compost" class="product-main-img" loading="lazy">
                     </div>
                     <div class="product-content">
                         <div class="product-tagline">Abono Orgánico</div>
@@ -212,7 +234,7 @@
                     <div class="product-visual">
                         <span class="product-bg-text">ELITE</span>
                         <img src="{{ asset('Imagenes/Fotos Editadas/Elite x 12 EST/2824.jpg') }}" alt="Huevos Elite x12"
-                            class="product-main-img">
+                            class="product-main-img" loading="lazy">
                     </div>
                     <div class="product-content">
                         <div class="product-tagline">Calidad Premium</div>
@@ -228,7 +250,7 @@
                     <div class="product-visual">
                         <span class="product-bg-text">TRADICIÓN</span>
                         <img src="{{ asset('Imagenes/Fotos Editadas/Ax30 AMR/2867.jpg') }}" alt="Huevos La Dominga x30 Tradicional"
-                            class="product-main-img">
+                            class="product-main-img" loading="lazy">
                     </div>
                     <div class="product-content">
                         <div class="product-tagline">Gran Tamaño</div>
@@ -244,7 +266,7 @@
                     <div class="product-visual">
                         <span class="product-bg-text">PRÁCTICO</span>
                         <img src="{{ asset('Imagenes/Fotos Editadas/Ax12 - AAx12/2736.jpg') }}" alt="Huevos La Dominga x12"
-                            class="product-main-img">
+                            class="product-main-img" loading="lazy">
                     </div>
                     <div class="product-content">
                         <div class="product-tagline">Formato Familiar</div>
@@ -260,7 +282,7 @@
                     <div class="product-visual">
                         <span class="product-bg-text">SNACK</span>
                         <img src="{{ asset('Imagenes/Fotos Editadas/Ax6/2763.jpg') }}" alt="Huevos La Dominga x6"
-                            class="product-main-img">
+                            class="product-main-img" loading="lazy">
                     </div>
                     <div class="product-content">
                         <div class="product-tagline">Presentación Personal</div>
@@ -276,7 +298,7 @@
                     <div class="product-visual">
                         <span class="product-bg-text">VOLUMEN</span>
                         <img src="{{ asset('Imagenes/Fotos Editadas/Huevo a granel/2895.jpg') }}" alt="Huevo a Granel"
-                            class="product-main-img">
+                            class="product-main-img" loading="lazy">
                     </div>
                     <div class="product-content">
                         <div class="product-tagline">Para Negocios</div>
@@ -287,6 +309,7 @@
                     </div>
                 </div>
             </div>
+            @endif
         </div>
     </section>
 
@@ -294,13 +317,38 @@
     <section id="recetas" class="recipes-section">
         <div class="container">
             <h2 class="section-title fade-in-element">Recetas 100% con Nuestros Huevos</h2>
-            <p class="section-subtitle fade-in-element">Disfruta de platillos nutritivos y balanceados para toda la
-                familia</p>
+            <p class="section-subtitle fade-in-element">Disfruta de platillos nutritivos y balanceados para toda la familia</p>
 
+            @if(isset($recipes) && $recipes->isNotEmpty())
+            <div class="recipes-grid">
+                @foreach($recipes as $recipe)
+                <div class="recipe-card stagger-entrance">
+                    <div class="recipe-image">
+                        @if($recipe->image_url_display)
+                            <img src="{{ $recipe->image_url_display }}" alt="{{ $recipe->title }}" loading="lazy">
+                        @else
+                            <div style="background:#e8e8e8;min-height:200px;"></div>
+                        @endif
+                    </div>
+                    <div class="recipe-info">
+                        <h3>{{ $recipe->title }}</h3>
+                        <p>{{ Str::limit(strip_tags($recipe->content), 100) }}</p>
+                        @if($recipe->nutritional_info)
+                            <div class="recipe-stats">{{ Str::limit($recipe->nutritional_info, 60) }}</div>
+                        @endif
+                        <a href="{{ route('recipes.show', $recipe) }}" class="btn-recipe">Ver receta</a>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+            <p class="fade-in-element" style="text-align:center;margin-top:1.5rem;">
+                <a href="{{ route('recipes.index') }}" class="btn btn-primary">Ver todas las recetas</a>
+            </p>
+            @else
             <div class="recipes-grid">
                 <div class="recipe-card stagger-entrance">
                     <div class="recipe-image">
-                        <img src="{{ asset('Imagenes/platillo 1.png') }}" alt="Shakshuka Saludable">
+                        <img src="{{ asset('Imagenes/platillo 1.png') }}" alt="Shakshuka Saludable" loading="lazy">
                         <div class="recipe-time">20 min</div>
                     </div>
                     <div class="recipe-info">
@@ -313,10 +361,9 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="recipe-card stagger-entrance">
                     <div class="recipe-image">
-                        <img src="{{ asset('Imagenes/platillo 2.png') }}" alt="Ensalada Power">
+                        <img src="{{ asset('Imagenes/platillo 2.png') }}" alt="Ensalada Power" loading="lazy">
                         <div class="recipe-time">15 min</div>
                     </div>
                     <div class="recipe-info">
@@ -329,10 +376,9 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="recipe-card fade-in-element">
                     <div class="recipe-image">
-                        <img src="{{ asset('Imagenes/platillo 3.png') }}" alt="Omelette Vitalidad">
+                        <img src="{{ asset('Imagenes/platillo 3.png') }}" alt="Omelette Vitalidad" loading="lazy">
                         <div class="recipe-time">10 min</div>
                     </div>
                     <div class="recipe-info">
@@ -346,6 +392,7 @@
                     </div>
                 </div>
             </div>
+            @endif
         </div>
     </section>
 
@@ -510,6 +557,17 @@
             <h2 class="section-title">Contáctanos</h2>
             <p class="section-subtitle">Estamos aquí para atenderte</p>
 
+            @if(session('success'))
+                <div class="fade-in-element" style="padding:1rem;background:#d4edda;border:1px solid #c3e6cb;border-radius:8px;margin-bottom:1.5rem;">
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if($errors->any())
+                <div class="fade-in-element" style="padding:1rem;background:#f8d7da;border:1px solid #f5c6cb;border-radius:8px;margin-bottom:1.5rem;">
+                    <ul style="margin:0;padding-left:1.2rem;">@foreach($errors->all() as $e)<li>{{ $e }}</li>@endforeach</ul>
+                </div>
+            @endif
+
             <div class="contact-content">
                 <div class="contact-info fade-in-element">
                     <div class="contact-card">
@@ -544,45 +602,29 @@
                 </div>
 
                 <div class="contact-form-container fade-in-element">
-                    <form class="contact-form" id="contactForm">
+                    <form class="contact-form" id="contactForm" action="{{ route('inquiry.store') }}" method="POST">
+                        @csrf
+                        <input type="hidden" name="type" value="contact">
                         <div class="form-group">
-                            <input type="text" name="nombre" placeholder="Nombre completo" required>
+                            <input type="text" name="nombre" placeholder="Nombre completo" value="{{ old('nombre') }}" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" name="email" placeholder="Correo electrónico" required>
+                            <input type="email" name="email" placeholder="Correo electrónico" value="{{ old('email') }}" required>
                         </div>
                         <div class="form-group">
-                            <input type="tel" name="telefono" placeholder="Teléfono">
+                            <input type="tel" name="telefono" placeholder="Teléfono" value="{{ old('telefono') }}">
                         </div>
                         <div class="form-group">
                             <select name="interes" required>
                                 <option value="">Seleccione su interés</option>
-                                <option value="huevos-30">Bandeja de Huevos x30</option>
-                                <option value="huevos-60">Bandeja de Huevos x60</option>
-                                <option value="compost">Germinga Compost</option>
-                                <option value="otro">Otro</option>
+                                <option value="huevos-30" {{ old('interes') === 'huevos-30' ? 'selected' : '' }}>Bandeja de Huevos x30</option>
+                                <option value="huevos-60" {{ old('interes') === 'huevos-60' ? 'selected' : '' }}>Bandeja de Huevos x60</option>
+                                <option value="compost" {{ old('interes') === 'compost' ? 'selected' : '' }}>Germinga Compost</option>
+                                <option value="otro" {{ old('interes') === 'otro' ? 'selected' : '' }}>Otro</option>
                             </select>
                         </div>
-                        <div class="form-group checkbox-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" name="solicitar_catalogo" value="si">
-                                <span class="checkbox-text">Me gustaría recibir el catálogo de productos</span>
-                            </label>
-                        </div>
-
-                        <!-- Dynamic Product Info Card -->
-                        <div id="product-info-card" class="product-info-card" style="display: none;">
-                            <div class="info-card-content">
-                                <img id="info-card-img" src="" alt="Producto seleccionado" class="info-card-img">
-                                <div class="info-card-text">
-                                    <h4 id="info-card-title"></h4>
-                                    <p id="info-card-desc"></p>
-                                </div>
-                            </div>
-                        </div>
-
                         <div class="form-group">
-                            <textarea name="mensaje" rows="5" placeholder="Mensaje" required></textarea>
+                            <textarea name="mensaje" rows="5" placeholder="Mensaje" required>{{ old('mensaje') }}</textarea>
                         </div>
                         <button type="submit" class="btn btn-primary btn-full">Enviar Mensaje</button>
                     </form>

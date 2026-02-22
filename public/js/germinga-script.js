@@ -36,6 +36,7 @@ function initGermingaGallery() {
         img.src = imageSrc;
         img.alt = `Germinga Compost - Imagen ${index + 1}`;
         img.className = 'germinga-gallery-img';
+        img.loading = 'lazy';
 
         // Altura automática manejada por CSS Bento Grid
         item.style.height = '100%';
